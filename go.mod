@@ -10,5 +10,5 @@ require (
 
 require (
 	webtyp.com/ddl v0.0.59
-	webtyp.com/storage v0.2.8
+	webtyp.com/storage v0.2.9
 )
