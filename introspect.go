@@ -75,6 +75,24 @@ func columns(q querier, table string) ([]ddl.ColumnInfo, error) {
 	return cols, rows.Err()
 }
 
+func indexes(q querier, table string) ([]string, error) {
+	rows, err := q.Query(`SELECT indexname FROM pg_indexes WHERE schemaname = 'public' AND tablename = $1 ORDER BY indexname`, table)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var names []string
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, err
+		}
+		names = append(names, name)
+	}
+	return names, rows.Err()
+}
+
 // Tables returns all user-defined table names in the current schema.
 func (p *PostgresAdapter) Tables() ([]string, error) {
 	return tables(p)
@@ -83,6 +101,11 @@ func (p *PostgresAdapter) Tables() ([]string, error) {
 // Columns returns full column metadata for the given table.
 func (p *PostgresAdapter) Columns(table string) ([]ddl.ColumnInfo, error) {
 	return columns(p, table)
+}
+
+// Indexes returns all index names for the given table.
+func (p *PostgresAdapter) Indexes(table string) ([]string, error) {
+	return indexes(p, table)
 }
 
 // Ensure PostgresAdapter implements ddl.SchemaInspector

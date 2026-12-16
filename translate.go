@@ -93,12 +93,11 @@ func translate(q storage.Query, m model.Model) (string, []any, error) {
 		sb.Write(")")
 
 	case storage.ActionReadOne, storage.ActionReadAll:
-		sb.Write("SELECT ")
 		if len(q.Columns) == 0 {
-			sb.Write("*")
-		} else {
-			sb.Write(fmt.Convert(quoteIdentList(q.Columns)).Join(", ").String())
+			return "", nil, storage.ErrReadWithoutColumns
 		}
+		sb.Write("SELECT ")
+		sb.Write(fmt.Convert(quoteIdentList(q.Columns)).Join(", ").String())
 		sb.Write(" FROM ")
 		sb.Write(quoteIdent(q.Table))
 		if err := buildConditions(sb, q.Conditions, &args, &argIndex); err != nil {
@@ -189,6 +188,7 @@ var (
 	stmtRenameColumn = "RENAME COLUMN"
 	stmtDropColumn   = "DROP COLUMN"
 	stmtCopyColumn   = "UPDATE (copy column)"
+	stmtCreateIndex  = "CREATE INDEX"
 )
 
 // translateDDL converts a ddl.Stmt into Postgres SQL.
@@ -312,6 +312,22 @@ func translateDDL(s ddl.Stmt, m model.Model) (string, []any, error) {
 		sb.Write(quoteIdent(s.Table))
 		sb.Write(" DROP COLUMN IF EXISTS ")
 		sb.Write(quoteIdent(s.ColumnName))
+
+	case ddl.OpCreateIndex:
+		if s.Table == "" || s.Index == nil || len(s.Index.Fields) == 0 {
+			return "", nil, fmt.Err(errNameMissing, stmtCreateIndex)
+		}
+		if s.Index.Unique {
+			sb.Write("CREATE UNIQUE INDEX IF NOT EXISTS ")
+		} else {
+			sb.Write("CREATE INDEX IF NOT EXISTS ")
+		}
+		sb.Write(quoteIdent(model.IndexName(s.Table, *s.Index)))
+		sb.Write(" ON ")
+		sb.Write(quoteIdent(s.Table))
+		sb.Write(" (")
+		sb.Write(fmt.Convert(quoteIdentList(s.Index.Fields)).Join(", ").String())
+		sb.Write(")")
 
 	default:
 		return "", nil, fmt.Errf("postgres: unknown DDL op: %v", s.Op)

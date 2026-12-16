@@ -513,3 +513,12 @@ func TestInternal_Coverage(t *testing.T) {
 func buildConditionsTest() *fmt.Conv {
 	return fmt.Convert()
 }
+
+func TestTranslate_ReadWithoutColumnsIsRefused(t *testing.T) {
+	for _, a := range []storage.Action{storage.ActionReadOne, storage.ActionReadAll} {
+		_, _, err := Translate(storage.Query{Action: a, Table: "internal_test"}, &mockInternalModel{})
+		if !storage.IsReadWithoutColumns(err) {
+			t.Fatalf("Translate(%v without Columns) = %v, want ErrReadWithoutColumns", a, err)
+		}
+	}
+}

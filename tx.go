@@ -85,6 +85,11 @@ func (p *PostgresTx) Columns(table string) ([]ddl.ColumnInfo, error) {
 	return columns(p, table)
 }
 
+// Indexes returns all index names for the given table within the transaction.
+func (p *PostgresTx) Indexes(table string) ([]string, error) {
+	return indexes(p, table)
+}
+
 // Ensure PostgresTx implements ddl.SchemaInspector.
 var _ ddl.SchemaInspector = (*PostgresTx)(nil)
 

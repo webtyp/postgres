@@ -51,6 +51,18 @@ func (c *Compiler) ExportDDL(models []model.Model) (string, error) {
 				}
 			}
 		}
+
+		if indexed, ok := m.(model.Indexed); ok {
+			for _, ix := range indexed.Indexes() {
+				ix := ix
+				q, _, err := c.CompileDDL(ddl.Stmt{Op: ddl.OpCreateIndex, Table: m.ModelName(), Index: &ix}, m)
+				if err != nil {
+					return "", err
+				}
+				buf.Write(q)
+				buf.Write(";\n\n")
+			}
+		}
 	}
 
 	return buf.String(), nil
