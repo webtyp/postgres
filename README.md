@@ -1,7 +1,7 @@
 # PostgreSQL Adapter for webtyp/storage + ddl
 <img src="docs/img/badges.svg">
 
-This repository implements the `storage.Conn` (from `webtyp.com/storage`) and `ddl.Compiler` (from `webtyp.com/ddl`) interfaces for PostgreSQL.
+This repository implements the `storage.Conn` (from `webtyp.com/storage`) and `ddl.Compiler` (from `webtyp.com/ddl`) interfaces for PostgreSQL. The pool holds at most twice the requests `httpd` runs at once (`2 * device.ServerRequestsAtOnce()`).
 
 ## Why This Exists
 

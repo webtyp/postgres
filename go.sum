@@ -1,5 +1,7 @@
 github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
 github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
+webtyp.com/await v0.1.2 h1:0rZLLCvu+y/8CJU0YH2ZGi/OLygZwZTBJIrGi0+Z0Fg=
+webtyp.com/await v0.1.2/go.mod h1:SiF0Y5G9XEnN5u6SISxLU4GW/8y9ENR1K3fQF1uHMCQ=
 webtyp.com/ddl v0.0.65 h1:aqd/DSfBLPpGFv7RgivvD17OkhnB36F3jO8JGN4ybDk=
 webtyp.com/ddl v0.0.65/go.mod h1:RkY+AmT6ZlYay4IAT5PGeLvD2vQMa1Pan1xyNd+SWMU=
 webtyp.com/fmt v1.0.3 h1:Tb9ZRKOwrRpy+ySEC9mXDEXRH+nsKZA4QZhdmw2hC8I=

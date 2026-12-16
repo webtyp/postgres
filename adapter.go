@@ -6,6 +6,7 @@ import (
 
 	"github.com/lib/pq"
 	"webtyp.com/ddl"
+	"webtyp.com/device"
 	"webtyp.com/fmt"
 	"webtyp.com/model"
 	"webtyp.com/storage"
@@ -37,7 +38,18 @@ func Open(dataSourceName string) (storage.Conn, error) {
 	if err := raw.Ping(); err != nil {
 		return nil, fmt.Errf("failed to ping postgres: %v", err)
 	}
+	limitPool(raw, device.ServerRequestsAtOnce())
 	return &PostgresAdapter{db: raw}, nil
+}
+
+// connectionsPerRequest: a request may hold a transaction and run one more query, so the pool is twice the gate.
+const connectionsPerRequest = 2
+
+// limitPool caps the open connections at twice the requests the HTTP gate lets run at once (D26), so a burst
+// waits for a connection instead of hitting Postgres's "too many clients".
+func limitPool(raw *sql.DB, requestsAtOnce int) {
+	raw.SetMaxOpenConns(requestsAtOnce * connectionsPerRequest)
+	raw.SetMaxIdleConns(requestsAtOnce)
 }
 
 // AdapterForTest wraps an already-open *sql.DB, skipping sql.Open — used by conformance tests
