@@ -101,3 +101,12 @@ func (p *PostgresAdapter) BeginTx() (storage.TxBoundExecutor, error) {
 	}
 	return &PostgresTx{tx: tx, adapter: p}, nil
 }
+
+// MeasureTablesForFastQueries makes Postgres measure its tables (ANALYZE) inside the transaction, so
+// rows inserted by it are counted when the planner chooses an index.
+func (p *PostgresTx) MeasureTablesForFastQueries() error {
+	_, err := p.Exec("ANALYZE")
+	return err
+}
+
+var _ storage.FastQueryTableMeasurer = (*PostgresTx)(nil)
