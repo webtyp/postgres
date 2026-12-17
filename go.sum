@@ -1,9 +1,9 @@
 github.com/lib/pq v1.12.3 h1:tTWxr2YLKwIvK90ZXEw8GP7UFHtcbTtty8zsI+YjrfQ=
 github.com/lib/pq v1.12.3/go.mod h1:/p+8NSbOcwzAEI7wiMXFlgydTwcgTr3OSKMsD2BitpA=
-webtyp.com/await v0.1.2 h1:0rZLLCvu+y/8CJU0YH2ZGi/OLygZwZTBJIrGi0+Z0Fg=
-webtyp.com/await v0.1.2/go.mod h1:SiF0Y5G9XEnN5u6SISxLU4GW/8y9ENR1K3fQF1uHMCQ=
 webtyp.com/ddl v0.0.66 h1:3PmvCk0hr01GCTMHtXwnsLZX+2zXk3nJrMtk940uS2g=
 webtyp.com/ddl v0.0.66/go.mod h1:wAdap+NUI2pxvF0cwxiA+kYdjOX62OyoA+FxhS+RykU=
+webtyp.com/device v0.1.4 h1:38iPrCnqmwMoOvrRVkoHLDFCEBiGSdOZYIqAc6UF8MQ=
+webtyp.com/device v0.1.4/go.mod h1:BW/5iAp13/vbSy6B2eQI5Pa+Utd9G6Tb4u0L1a/WcbM=
 webtyp.com/fmt v1.0.3 h1:Tb9ZRKOwrRpy+ySEC9mXDEXRH+nsKZA4QZhdmw2hC8I=
 webtyp.com/fmt v1.0.3/go.mod h1:FmTxx713R45J21kbH5JOmKGaaCap3fJPA9Yl2n4Ch7U=
 webtyp.com/model v0.2.35 h1:NMMXmyZpVIdHUTA3DZEhA8JYn51pSyXKS7xfNY7xrfI=

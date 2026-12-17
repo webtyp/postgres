@@ -10,10 +10,6 @@ require (
 
 require (
 	webtyp.com/ddl v0.0.66
-	webtyp.com/device v0.0.0-00010101000000-000000000000
+	webtyp.com/device v0.1.4
 	webtyp.com/storage v0.2.14
 )
-
-require webtyp.com/await v0.1.2 // indirect
-
-replace webtyp.com/device => ../device
