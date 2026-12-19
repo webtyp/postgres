@@ -10,6 +10,6 @@ require (
 
 require (
 	webtyp.com/ddl v0.0.66
-	webtyp.com/device v0.1.4
+	webtyp.com/device v0.1.5
 	webtyp.com/storage v0.2.16
 )
