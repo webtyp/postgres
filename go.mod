@@ -11,5 +11,5 @@ require (
 require (
 	webtyp.com/ddl v0.0.70
 	webtyp.com/device v0.1.7
-	webtyp.com/storage v0.2.18
+	webtyp.com/storage v0.3.0
 )

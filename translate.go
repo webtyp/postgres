@@ -93,15 +93,31 @@ func translate(q storage.Query, m model.Model) (string, []any, error) {
 		sb.Write(")")
 
 	case storage.ActionReadOne, storage.ActionReadAll:
-		if len(q.Columns) == 0 {
+		if len(q.Columns) == 0 && len(q.Aggregates) == 0 {
 			return "", nil, storage.ErrReadWithoutColumns
 		}
+		selectParts := make([]string, 0, len(q.Columns)+len(q.Aggregates))
+		selectParts = append(selectParts, quoteIdentList(q.Columns)...)
+		for _, a := range q.Aggregates {
+			switch a.Op() {
+			case storage.AggCount:
+				selectParts = append(selectParts, "COUNT(*)")
+			case storage.AggSum:
+				selectParts = append(selectParts, fmt.Sprintf("COALESCE(SUM(%s), 0)", quoteIdent(a.Column())))
+			default:
+				return "", nil, fmt.Errf("postgres: unknown aggregate op: %s", string(a.Op()))
+			}
+		}
 		sb.Write("SELECT ")
-		sb.Write(fmt.Convert(quoteIdentList(q.Columns)).Join(", ").String())
+		sb.Write(fmt.Convert(selectParts).Join(", ").String())
 		sb.Write(" FROM ")
 		sb.Write(quoteIdent(q.Table))
 		if err := buildConditions(sb, q.Conditions, &args, &argIndex); err != nil {
 			return "", nil, err
+		}
+		if len(q.GroupBy) > 0 {
+			sb.Write(" GROUP BY ")
+			sb.Write(fmt.Convert(quoteIdentList(q.GroupBy)).Join(", ").String())
 		}
 		if len(q.OrderBy) > 0 {
 			sb.Write(" ORDER BY ")
