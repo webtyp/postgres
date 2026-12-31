@@ -191,7 +191,7 @@ func translate(q storage.Query, m model.Model) (string, []any, error) {
 		}
 
 	default:
-		return "", nil, fmt.Errf("postgres: unknown DML action: %v", q.Action)
+		return "", nil, fmt.Errf("postgres: unknown DML action: %d", int(q.Action))
 	}
 
 	return sb.String(), args, nil
@@ -346,7 +346,7 @@ func translateDDL(s ddl.Stmt, m model.Model) (string, []any, error) {
 		sb.Write(")")
 
 	default:
-		return "", nil, fmt.Errf("postgres: unknown DDL op: %v", s.Op)
+		return "", nil, fmt.Errf("postgres: unknown DDL op: %d", int(s.Op))
 	}
 
 	return sb.String(), nil, nil
