@@ -203,6 +203,7 @@ var (
 	stmtAddColumn    = "ADD COLUMN"
 	stmtRenameColumn = "RENAME COLUMN"
 	stmtDropColumn   = "DROP COLUMN"
+	stmtDropNotNull  = "ALTER COLUMN (drop not null)"
 	stmtCopyColumn   = "UPDATE (copy column)"
 	stmtCreateIndex  = "CREATE INDEX"
 )
@@ -328,6 +329,16 @@ func translateDDL(s ddl.Stmt, m model.Model) (string, []any, error) {
 		sb.Write(quoteIdent(s.Table))
 		sb.Write(" DROP COLUMN IF EXISTS ")
 		sb.Write(quoteIdent(s.ColumnName))
+
+	case ddl.OpDropNotNull:
+		if s.Table == "" || s.ColumnName == "" {
+			return "", nil, fmt.Err(errNameMissing, stmtDropNotNull)
+		}
+		sb.Write("ALTER TABLE ")
+		sb.Write(quoteIdent(s.Table))
+		sb.Write(" ALTER COLUMN ")
+		sb.Write(quoteIdent(s.ColumnName))
+		sb.Write(" DROP NOT NULL")
 
 	case ddl.OpCreateIndex:
 		if s.Table == "" || s.Index == nil || len(s.Index.Fields) == 0 {

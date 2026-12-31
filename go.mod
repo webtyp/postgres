@@ -9,7 +9,7 @@ require (
 )
 
 require (
-	webtyp.com/ddl v0.0.72
+	webtyp.com/ddl v0.0.73
 	webtyp.com/device v0.1.10
 	webtyp.com/storage v0.3.2
 )
